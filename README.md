@@ -1,55 +1,35 @@
 # RipDeepslate
 
-Makes **deepslate mine exactly like stone** with a netherite pickaxe. With the same
-setup that lets you insta-mine stone (**Efficiency V + Haste II**), deepslate goes
-instant too. No more grinding through deepslate one slow crack at a time.
+[![Release](https://img.shields.io/github/v/release/CodeW4VE/RipDeepslate?label=release)](https://github.com/CodeW4VE/RipDeepslate/releases)
+![Minecraft](https://img.shields.io/badge/minecraft-1.21%20to%2026.3-62B47A)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![Mining deepslate with a netherite pickaxe, no crack animation](docs/img/mining.gif)
+Deepslate mines at the same speed as stone with a netherite pickaxe. With Efficiency V and Haste II it breaks instantly.
 
-Part of the [W4VE](https://github.com/CodeW4VE) family (Code Ware 4 Vanilla Experience).
+![Mining deepslate with a netherite pickaxe, with no crack animation](docs/img/mining.gif)
 
-## Requirements
-
-- Minecraft **1.21 / 1.21.1, 26.2 or 26.3**, using the matching jar
-- **Fabric Loader** (0.19.5+ for Minecraft 26.3)
-- Java 21 for Minecraft 1.21, Java 25 for Minecraft 26.x
-- A netherite pickaxe (and Efficiency V + Haste II if you want it fully instant)
-
-No Fabric API or other dependencies. Single jar.
+- Only affects deepslate. Cobbled deepslate, tiles, bricks and ores keep their speed.
+- Drops and blast resistance do not change.
+- No dependencies, not even Fabric API.
 
 ## Installation
 
-Drop `ripdeepslate-x.y.z+<minecraft-version>.jar` into your `mods/` folder. The `+1.21` jar also supports 1.21.1. Download a separate jar for 26.2 or 26.3.
+| Minecraft | Java | Fabric Loader |
+| --- | --- | --- |
+| 1.21, 1.21.1 | 21 | any recent version |
+| 26.2 | 25 | any recent version |
+| 26.3 | 25 | 0.19.5 or newer |
 
-- **Players:** put it in `.minecraft/mods/` (or your instance's mods folder).
-- **Server:** put it in the server's `mods/` folder.
-
-Both the server **and** every player who wants smooth deepslate mining need it
-installed. A player without the mod just mines deepslate at vanilla speed.
+Download the jar for your Minecraft version from [Releases](https://github.com/CodeW4VE/RipDeepslate/releases) or [Modrinth](https://modrinth.com/mod/ripdeepslate) and put it in `mods/`, on the server **and** on each client that wants the faster speed. A player without the mod mines deepslate at vanilla speed.
 
 <!-- modrinth:end -->
 
-## Details
+## How it works
 
-### How it works
+Deepslate has a hardness of 3.0, twice that of stone. The mod doubles the breaking speed of deepslate while a netherite pickaxe is in hand, which has the same effect as giving it the hardness of stone.
 
-Deepslate's hardness is `3.0`, exactly twice stone's `1.5`. RipDeepslate simply
-doubles the block-breaking speed of deepslate when you hold a netherite pickaxe, so
-the game treats it as if it had stone's hardness. No changes to blast
-resistance, drops, or anything else, and it only affects deepslate (not cobbled
-deepslate, tiles, bricks, or ores).
-
-### Why it is needed on both sides
-
-The mod runs on **client and server**:
-
-- In vanilla Minecraft the **client** predicts block breaking locally. If only the
-  server thinks deepslate is fast, the client keeps playing the slow crack animation
-  and fights the server, giving you ghost blocks and stutter.
-- With RipDeepslate on **both** sides, the client does the exact same math the server
-  does. It breaks the block locally and instantly, no crack animation, no ghosting,
-  no desync.
+It has to run on both sides because the client predicts block breaking on its own. With the mod only on the server, the client would keep playing the slow animation and show ghost blocks.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE)
